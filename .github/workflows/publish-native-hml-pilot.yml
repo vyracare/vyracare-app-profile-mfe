@@ -21,11 +21,11 @@ jobs:
       - name: Verify HML build run and archive hash
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
-          SOURCE_RUN: '50186273822'
-          SOURCE_HEAD: 'aefbc3390bb6a38d632f06a67055a1dec0e8b717'
-          ARTIFACT_ID: '17178325000'
-          ARTIFACT_NAME: 'native-hml-profile-29bcd7dd3d6c9d2e0104ae3d1818443f0d0090e0'
-          ARTIFACT_DIGEST: 'sha256:24aba9d227d9bf110dd753f3dc3e4d475af2dede7d1a4746a80a1f909bf1efea'
+          SOURCE_RUN: '50827075792'
+          SOURCE_HEAD: '6d2ed3ecc00d58eb49e42c8702356b22b0d167cc'
+          ARTIFACT_ID: '17447464838'
+          ARTIFACT_NAME: 'native-hml-profile-e789e3286b3af198ee5ee82ec07c1065ca31ef4f'
+          ARTIFACT_DIGEST: 'sha256:06bc366688fff554eeebf77e48223ca221b72ec9267b8cb6092a53e56a4fcdf8'
         run: |
           set -euo pipefail
           repo=vyracare/vyracare-app-shell
@@ -57,7 +57,7 @@ jobs:
       bucket: vyracare-nf-hml-pilot-7741da52016f
       role-arn: arn:aws:iam::510253726006:role/vyracare-nf-hml-release-up-7741da52016f
       distribution-id: E36AFI9W7VOQY5
-      artifact-commit: 29bcd7dd3d6c9d2e0104ae3d1818443f0d0090e0
+      artifact-commit: e789e3286b3af198ee5ee82ec07c1065ca31ef4f
   promote:
     needs: upload
     permissions:
@@ -70,5 +70,5 @@ jobs:
       role-arn: arn:aws:iam::510253726006:role/vyracare-nf-hml-release-promote-7741da52016f
       distribution-id: E36AFI9W7VOQY5
       artifact-run-id: ${{ format('{0}', github.run_id) }}
-      artifact-commit: 29bcd7dd3d6c9d2e0104ae3d1818443f0d0090e0
-      expected: create
+      artifact-commit: e789e3286b3af198ee5ee82ec07c1065ca31ef4f
+      expected: '"5635b654961c9bdf7a46c9056dc54e25"'
