@@ -12,8 +12,11 @@
     "test": "jest --coverage",
     "serve:ssr:vyracare-app-profile-mfe": "node dist/vyracare-app-profile-mfe/server/server.mjs",
     "run:all": "node node_modules/@angular-architects/module-federation/src/server/mf-dev-server.js",
-    "build:native": "ng run vyracare-app-profile-mfe:build-native",
-    "build:native:dev": "ng run vyracare-app-profile-mfe:build-native:dev"
+    "build:native": "ng run vyracare-app-profile-mfe:build",
+    "build:native:dev": "ng run vyracare-app-profile-mfe:build:dev",
+    "start:native": "ng serve",
+    "start:webpack": "ng run vyracare-app-profile-mfe:serve-webpack",
+    "build:webpack": "ng run vyracare-app-profile-mfe:build-webpack"
   },
   "prettier": {
     "printWidth": 100,
